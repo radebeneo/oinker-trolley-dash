@@ -1,0 +1,24 @@
+{
+  "name": "oinker-trolley-dash",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Eskort Oinker Trolley Dash - post-checkout 3-lane runner POC (iframe game + mock oinker.co.za host)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "howler": "^2.2.4",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.12",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}
