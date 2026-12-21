@@ -1,4 +1,4 @@
-@import './fonts.css';
+@import "./fonts.css";
 
 /* =========================================================================
    Mock oinker.co.za Order Confirmation page
@@ -67,8 +67,8 @@ p {
 }
 
 /* Delivery / Collection instant toggle */
-body:not(.mode-collection) [data-mode='collection'],
-body.mode-collection [data-mode='delivery'] {
+body:not(.mode-collection) [data-mode="collection"],
+body.mode-collection [data-mode="delivery"] {
   display: none !important;
 }
 
@@ -154,7 +154,7 @@ body.mode-collection [data-mode='delivery'] {
    Sized by height (auto width) so the SVG keeps its proportions and its flat top edge
    always meets the header; it overlaps the header by 1px to hide sub-pixel seams. */
 .site-header::after {
-  content: '';
+  content: "";
   position: absolute;
   top: calc(100% - 1px);
   left: 0;
@@ -162,8 +162,10 @@ body.mode-collection [data-mode='delivery'] {
   height: var(--grunge-height);
   background: var(--c-ink);
   pointer-events: none;
-  -webkit-mask: url('/images1/deco/bg-grundge-black-after.svg') center top / auto 100% repeat-x;
-  mask: url('/images1/deco/bg-grundge-black-after.svg') center top / auto 100% repeat-x;
+  -webkit-mask: url("/images1/deco/bg-grundge-black-after.svg") center top /
+    auto 100% repeat-x;
+  mask: url("/images1/deco/bg-grundge-black-after.svg") center top / auto 100%
+    repeat-x;
 }
 
 .site-header__inner {
@@ -344,10 +346,10 @@ body.mode-collection [data-mode='delivery'] {
 .headline {
   margin: 18px 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.8vw, 58px);
-  font-weight: normal;
-  line-height: 0.98;
-  letter-spacing: 0.01em;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: bold;
+  /* line-height: 0.98; */
+  /* letter-spacing: 0.01em; */
   text-transform: uppercase;
   color: var(--c-navy);
 }
@@ -376,7 +378,11 @@ body.mode-collection [data-mode='delivery'] {
   overflow: hidden;
   border-radius: 18px;
   background:
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.09) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.09) 0 14px,
+      transparent 14px 28px
+    ),
     var(--c-status-gold);
   color: var(--c-ink);
   box-shadow: 0 12px 30px rgba(249, 198, 6, 0.35);
@@ -478,7 +484,11 @@ body.mode-collection [data-mode='delivery'] {
 .dash-promo--claimed {
   grid-template-columns: 1fr;
   background:
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0 14px,
+      transparent 14px 28px
+    ),
     var(--c-ink);
   color: var(--c-white);
   box-shadow: 0 12px 30px rgba(20, 20, 20, 0.25);
@@ -557,7 +567,7 @@ body.mode-collection [data-mode='delivery'] {
 }
 
 .progress__step::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 50%;
@@ -572,7 +582,7 @@ body.mode-collection [data-mode='delivery'] {
 }
 
 .progress__step::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 8px;
   left: calc(50% + 12px);
@@ -746,7 +756,8 @@ body.mode-collection [data-mode='delivery'] {
   position: relative;
   overflow: hidden;
   padding: calc(48px + var(--footer-grunge-height)) var(--footer-gutter) 0;
-  background: linear-gradient(var(--c-ink), var(--c-ink)) 0 var(--footer-grunge-height) / 100% 100% no-repeat;
+  background: linear-gradient(var(--c-ink), var(--c-ink)) 0
+    var(--footer-grunge-height) / 100% 100% no-repeat;
   color: var(--c-white);
 }
 
@@ -754,7 +765,7 @@ body.mode-collection [data-mode='delivery'] {
    Sized by height (auto width) so the SVG keeps its proportions; its flat bottom edge
    overlaps the solid fill by 1px to hide sub-pixel seams. */
 .site-footer::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -762,8 +773,10 @@ body.mode-collection [data-mode='delivery'] {
   height: calc(var(--footer-grunge-height) + 1px);
   background: var(--c-ink);
   pointer-events: none;
-  -webkit-mask: url('/images1/deco/bg-grundge-black-before.svg') center bottom / auto 100% repeat-x;
-  mask: url('/images1/deco/bg-grundge-black-before.svg') center bottom / auto 100% repeat-x;
+  -webkit-mask: url("/images1/deco/bg-grundge-black-before.svg") center bottom /
+    auto 100% repeat-x;
+  mask: url("/images1/deco/bg-grundge-black-before.svg") center bottom / auto
+    100% repeat-x;
 }
 
 .site-footer__inner {
@@ -857,7 +870,7 @@ body.mode-collection [data-mode='delivery'] {
   background: #5f5f5f;
 }
 
-.newsletter__input[aria-invalid='true'] {
+.newsletter__input[aria-invalid="true"] {
   border-color: var(--c-wordmark-red);
 }
 
@@ -1256,7 +1269,7 @@ body.mode-collection [data-mode='delivery'] {
   border-radius: 11px;
 }
 
-.seg button[aria-pressed='true'] {
+.seg button[aria-pressed="true"] {
   background: var(--c-ink);
   color: var(--c-white);
 }
@@ -1287,13 +1300,13 @@ body.mode-collection [data-mode='delivery'] {
   border-radius: 10px;
   background: #0f1720;
   color: #d7e3ee;
-  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 11px;
   list-style: none;
 }
 
 .log:empty::before {
-  content: 'No messages yet. Click START TROLLEY DASH.';
+  content: "No messages yet. Click START TROLLEY DASH.";
   display: block;
   padding: 8px;
   opacity: 0.5;
