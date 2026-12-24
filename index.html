@@ -13,57 +13,77 @@
     <link rel="preload" href="/fonts/Montserrat-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/Montserrat-Bold.ttf" as="font" type="font/ttf" crossorigin />
   </head>
-  <body class="dash">
+  <body class="dash" data-state="BOOTING">
     <div class="dash-root" id="dash-root">
-      <div class="dash-floor" aria-hidden="true"></div>
+      <!-- Three.js canvas + swipe surface -->
+      <div class="stage" id="stage" tabindex="-1" aria-label="Trolley Dash play area"></div>
 
-      <main class="splash" id="splash">
-        <img class="splash__logo" src="/images1/logo.svg" alt="Eskort" width="109" height="30" />
-        <p class="splash__kicker">Oinker</p>
-        <h1 class="splash__title">Trolley Dash</h1>
-        <p class="splash__status" id="status-line" aria-live="polite">Wheeling out your trolley…</p>
-
-        <section class="session" id="session-panel" hidden>
-          <p class="session__greeting">Ready, <span id="customer-name">shopper</span>?</p>
-          <p class="tier-badge" id="tier-badge"></p>
-
-          <dl class="session__grid">
-            <div>
-              <dt>Order</dt>
-              <dd id="session-order">-</dd>
-            </div>
-            <div>
-              <dt>Dash time</dt>
-              <dd id="session-duration">-</dd>
-            </div>
-            <div>
-              <dt>Max points</dt>
-              <dd id="session-cap">-</dd>
-            </div>
-          </dl>
-          <p class="session__muted" id="session-muted">🔊 Sound on</p>
-
-          <p class="timer" id="timer" hidden>0.0s</p>
-
-          <div class="result" id="result" hidden>
-            <p class="result__label">Till slip preview</p>
-            <p class="result__points" id="result-points">+0 OINKER POINTS</p>
-            <p class="result__note" id="result-note"></p>
+      <!-- Minimal Phase 2 HUD -->
+      <div class="hud" id="hud">
+        <div class="hud__top">
+          <p class="hud__tier" id="hud-tier">DASH</p>
+          <div class="hud__clock">
+            <p class="hud__timer" id="hud-timer" role="timer" aria-label="Time remaining">0.0</p>
+            <p class="hud__frenzy">Final Frenzy!</p>
           </div>
-
-          <details class="payload">
-            <summary>INIT_SESSION payload</summary>
-            <pre id="payload-json"></pre>
-          </details>
-        </section>
-
-        <div class="poc-controls">
-          <p class="poc-controls__label">Phase 1 POC test controls</p>
-          <button class="pill-btn pill-btn--gold" id="btn-start" type="button" disabled>Simulate Start</button>
-          <button class="pill-btn" id="btn-win" type="button" disabled>Simulate Win +180 Pts</button>
-          <button class="pill-btn pill-btn--ghost" id="btn-close" type="button">Skip / Close</button>
+          <button class="hud__quit" id="hud-quit" type="button" aria-label="Quit dash">✕</button>
         </div>
-      </main>
+        <p class="hud__go" aria-hidden="true">GO!</p>
+        <p class="hud__hint" aria-hidden="true">Swipe or use ← → ↑ ↓ / WASD</p>
+      </div>
+
+      <!-- Splash / results overlay -->
+      <div class="overlay" id="overlay">
+        <main class="splash" id="splash">
+          <img class="splash__logo" src="/images1/logo.svg" alt="Eskort" width="109" height="30" />
+          <p class="splash__kicker">Oinker</p>
+          <h1 class="splash__title">Trolley Dash</h1>
+          <p class="splash__status" id="status-line" aria-live="polite">Wheeling out your trolley…</p>
+
+          <section class="session" id="session-panel" hidden>
+            <p class="session__greeting">Ready, <span id="customer-name">shopper</span>?</p>
+            <p class="tier-badge" id="tier-badge"></p>
+
+            <dl class="session__grid">
+              <div>
+                <dt>Order</dt>
+                <dd id="session-order">-</dd>
+              </div>
+              <div>
+                <dt>Dash time</dt>
+                <dd id="session-duration">-</dd>
+              </div>
+              <div>
+                <dt>Max points</dt>
+                <dd id="session-cap">-</dd>
+              </div>
+            </dl>
+
+            <ul class="controls-legend" aria-label="Controls">
+              <li><span>← →</span> Switch lane</li>
+              <li><span>↑</span> Wheelie hop</li>
+              <li><span>↓</span> Crouch / drop</li>
+            </ul>
+            <p class="session__muted" id="session-muted">🔊 Sound on</p>
+
+            <div class="result" id="result" hidden>
+              <p class="result__label" id="result-title">Till slip preview</p>
+              <p class="result__points" id="result-points">+0 OINKER POINTS</p>
+              <p class="result__note" id="result-note"></p>
+            </div>
+
+            <details class="payload">
+              <summary>INIT_SESSION payload</summary>
+              <pre id="payload-json"></pre>
+            </details>
+          </section>
+
+          <div class="actions">
+            <button class="pill-btn pill-btn--gold" id="btn-start" type="button" disabled>Start Dash ›</button>
+            <button class="pill-btn pill-btn--ghost" id="btn-close" type="button" disabled>Skip / Close</button>
+          </div>
+        </main>
+      </div>
     </div>
 
     <script type="module" src="/src/main.ts"></script>
